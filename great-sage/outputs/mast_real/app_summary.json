@@ -1,0 +1,27 @@
+{
+ "scenario": "mast_real",
+ "title": "示例 3 · 真实 MAST 炮数据",
+ "subtitle": "FAIR-MAST Level-2 v3 · 真实 TS + 干涉仪 + EFIT 几何",
+ "status": "ready",
+ "metrics": [
+  [
+   "留出通道 95% 覆盖",
+   "0.88 / 0.88",
+   "n_e / T_e · 8 炮平均"
+  ],
+  [
+   "C_TS 范围",
+   "0.76 – 1.16",
+   "真实 TS 密度绝对标定的炮间差异"
+  ],
+  [
+   "炮数 / 数据",
+   "8 炮",
+   "FAIR-MAST Level-2 v3 · 真实观测"
+  ]
+ ],
+ "figure": "outputs/mast_real/multi_shot.png",
+ "out_dir": "outputs/mast_real",
+ "elapsed_s": null,
+ "finished_at": "19:24:54"
+}

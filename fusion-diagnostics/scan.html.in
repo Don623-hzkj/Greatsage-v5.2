@@ -1,0 +1,48 @@
+<div id="scan" class="page" hidden>
+  <div class="heading">
+    <div><h1>参数扫描</h1><p class="muted">固定磁平衡与其余输入，比较单个参数对诊断结果的影响。</p></div>
+    <div class="row"><button id="scLoad">载入合成诊断设置</button><button id="scExport" disabled>导出扫描 CSV</button></div>
+  </div>
+  <div class="scLayout">
+    <aside class="panel">
+      <form id="scForm">
+        <fieldset id="scFields">
+          <div class="row split"><h2>扫描设置</h2><button id="scDefault" type="button" class="scText">恢复示例</button></div>
+          <label>诊断方法<select id="scId"></select></label>
+          <label>扫描变量<select id="scKey"></select></label>
+          <div class="scPair">
+            <label>起点<input id="scLo" type="number" required></label>
+            <label>终点<input id="scHi" type="number" required></label>
+          </div>
+          <p id="scBounds" class="small muted"></p>
+          <div class="scPair">
+            <label>采样点数<input id="scCount" min="2" max="101" type="number" value="11" required></label>
+            <label>每点重复<select id="scReps"><option value="1">1 次</option><option value="3">3 次</option><option value="5">5 次</option><option value="10">10 次</option></select></label>
+          </div>
+          <label>起始随机种子<input id="scSeed" type="number" min="0" max="4294967295" step="1" required></label>
+          <p class="small muted">各点共用相同的种子序列，重复采样估计噪声带来的波动。</p>
+        </fieldset>
+        <p id="scError" role="alert" hidden></p>
+        <button type="submit" class="primary" id="scRun">运行扫描</button>
+        <button type="button" id="scStop" hidden>停止并保留已完成点</button>
+      </form>
+      <details id="scDetails"><summary>固定输入</summary><div id="scFixed"></div></details>
+    </aside>
+    <div class="scWorkspace">
+      <section class="panel">
+        <div class="row split"><h2 id="scTitle">响应曲线</h2><select id="scOutput" aria-label="观测指标"></select></div>
+        <div class="scStatus"><span id="scStatus" role="status"></span><progress id="scProgress" value="0" max="1" aria-label="扫描进度"></progress></div>
+        <div id="scPlot"></div>
+        <div id="scSelection"><span id="scValue"></span><button id="scApply" disabled>在合成诊断中打开 →</button></div>
+        <p id="scExplanation" class="small muted"></p>
+      </section>
+      <section class="panel">
+        <div class="row split"><h2>逐点结果</h2><small id="scStats"></small></div>
+        <div class="scroll"><table>
+          <thead><tr><th id="scXcol">输入</th><th id="scYcol">输出</th><th>样本标准差</th><th>有效次数</th><th>质量提示</th></tr></thead>
+          <tbody id="scRows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </div>
+</div>

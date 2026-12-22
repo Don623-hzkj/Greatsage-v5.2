@@ -1,0 +1,74 @@
+{
+  "input_sha256": "7aae54970ebc1e25b155b2f0f383afaec85b9c2155cb40752bab16c18347a16d",
+  "skipped": [
+    {
+      "device": "T1P_008",
+      "src": "ep01",
+      "target": "ep02",
+      "kind": "FL",
+      "unit": "Wb/rad",
+      "held": 0,
+      "excluded": 12
+    },
+    {
+      "device": "T1P_008",
+      "src": "ep02",
+      "target": "ep01",
+      "kind": "FL",
+      "unit": "Wb/rad",
+      "held": 0,
+      "excluded": 12
+    },
+    {
+      "device": "T1P_081",
+      "src": "ep01",
+      "target": "ep02",
+      "kind": "BP",
+      "unit": "T",
+      "held": 0,
+      "excluded": 78
+    },
+    {
+      "device": "T1P_081",
+      "src": "ep01",
+      "target": "ep02",
+      "kind": "FL",
+      "unit": "Wb/rad",
+      "held": 0,
+      "excluded": 15
+    },
+    {
+      "device": "T1P_081",
+      "src": "ep02",
+      "target": "ep01",
+      "kind": "FL",
+      "unit": "Wb/rad",
+      "held": 0,
+      "excluded": 15
+    }
+  ],
+  "devices": 10,
+  "layouts": 30,
+  "frames": 51,
+  "distance_m": 0.02,
+  "length_grid": [
+    0.035,
+    0.06,
+    0.1,
+    0.16,
+    0.24,
+    0.36,
+    0.54,
+    0.8,
+    1.2
+  ],
+  "noise_grid": [
+    0.003,
+    0.015,
+    0.06,
+    0.2,
+    0.5
+  ],
+  "operator": "psi and directional gradients",
+  "test_channel_instances": 4926
+}

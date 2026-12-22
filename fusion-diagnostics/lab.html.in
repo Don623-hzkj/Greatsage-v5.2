@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Greatsage · 聚变诊断实验台 | 核衷科技 NucZ-Tec</title>
+<meta name="application-name" content="Greatsage">
+<meta name="author" content="核衷科技 NucZ-Tec">
+<meta name="theme-color" content="#122c40">
+<link rel="icon" type="image/svg+xml" href="@@icon.svg@@">
+<style>@@lab.css@@
+@@diagnostic.css@@
+@@scan.css@@
+@@workspace.css@@</style></head>
+<body>
+<header><div class="wrap top">
+<div class="brand">
+  <img src="@@nucz-tec.svg@@" alt="" width="64" height="44">
+  <div><strong>Greatsage</strong><span>核衷科技 · NucZ-Tec</span></div>
+</div>
+<nav aria-label="实验模块">
+<button data-page="diagnostic" class="on">合成诊断</button><button data-page="scan">参数扫描</button>
+<button data-page="lab">联合反演</button><button data-page="tomo">电流层析</button>
+<button data-page="archive">T1 序列</button><button data-page="methods">模型与方法</button>
+</nav><span class="local">本地计算 · v4.0</span></div></header>
+<main class="wrap">
+@@diagnostic.html.in@@
+@@scan.html.in@@
+<div id="lab" class="page" hidden>
+<div class="heading"><div><h1>多诊断联合反演</h1><p class="muted" id="source"></p></div>
+<div class="row"><button id="reset">恢复示例</button><button id="upload">导入观测</button>
+<input type="file" id="file" accept=".csv,text/csv" hidden><button class="primary" id="download">导出结果</button></div></div>
+<p id="notice" role="alert" hidden></p>
+<div class="bench">
+<section class="panel control"><h2>合成观测</h2>
+<fieldset id="synthetic"><div id="sliders"></div>
+<div class="row split"><label for="seed">随机种子</label><input type="number" id="seed" min="0" max="4294967295" step="1" value="42"></div>
+<button id="resample">重新采样噪声</button></fieldset>
+<div id="importInfo" hidden></div>
+<hr><h2>反演设置</h2>
+<div id="types"></div>
+<label class="check calibration"><input type="checkbox" id="calibrate" checked>联合估计增益与零偏</label>
+<div class="muted small" id="count"></div></section>
+<section class="panel geometry"><h2>装置截面</h2><p id="geomSub" class="muted small"></p>
+<div id="geometry"></div><div class="legend"><span class="pick">▲ 磁探针</span><span class="loop">■ 磁通环</span><span class="chord">│ 干涉弦</span><span class="point">● 局域点</span></div>
+</section>
+<section class="panel posterior"><div class="row split"><h2>电子密度剖面</h2><small>10¹⁹ m⁻³</small></div>
+<div id="profile"></div><div class="legend" id="legend"></div>
+<hr><div class="row split"><h2>边缘后验分布</h2><small>均值与 95% 可信区间</small></div>
+<div id="marginals"></div>
+<div id="calResult"></div><p id="resolution" class="alert small" hidden></p>
+</section></div>
+<section class="panel below"><div class="row split"><h2>诊断读数与预测检验</h2>
+<div class="row"><button id="template">导出观测 CSV</button><button id="defaultMask">恢复留出通道</button></div></div>
+<p class="small muted">勾选通道参与拟合，取消勾选可检验留出预测。z 为观测减预测均值，再除以后验预测标准差。橙色标出 |z| ≥ 2 的留出通道。</p>
+<div id="validation"></div><div class="scroll"><table><thead><tr><th>参与</th><th>通道</th><th>类型</th><th>单位</th><th>观测值</th><th>噪声 σ</th><th>预测均值</th><th>预测 σ</th><th>z</th></tr></thead><tbody id="observations"></tbody></table></div></section>
+</div>
+<div class="page" id="tomo" hidden>
+<div class="heading"><div><h1>环向电流密度重建</h1><p class="muted">MAST-U-like · 已知核心边界 · 假设外部线圈和被动结构的磁场已准确扣除</p></div><div class="row"><button id="tReset">恢复示例</button><button id="tExport" class="primary">导出重建</button></div></div>
+<section class="panel"><div class="row split"><div class="row" id="tModes"><button data-mode="pickup">仅磁探针</button><button data-mode="flux">仅磁通环</button><button data-mode="joint">联合诊断</button></div>
+<label>先验标准差倍数 <input type="range" id="scale" min=".25" max="2.5" step=".05" value="1"> <output id="scaleValue"></output></label></div>
+<p id="tError" role="alert" hidden></p><div id="metrics"></div>
+<div class="maps" id="maps"></div>
+<p class="muted small">左图由独立的 607.5 kA 平衡构造。中图采用零均值高斯过程先验，允许负电流密度。右图表示已知边界和模型假设下的不确定性。</p></section>
+<section class="panel below"><h2>磁诊断通道</h2><p class="muted small">可修改已扣背景的观测读数或选择拟合通道。修改观测后，总电流和后验图随之更新。</p>
+<div class="scroll"><table><thead><tr><th>参与</th><th>通道</th><th>单位</th><th>观测值</th><th>噪声 σ</th><th>预测均值</th><th>预测 σ</th><th>z</th></tr></thead><tbody id="tRows"></tbody></table></div></section>
+</div>
+<div class="page" id="archive" hidden></div>
+<div class="page" id="methods" hidden>
+<div class="heading"><h1>模型与方法</h1></div>
+<section class="panel text">
+<h2>合成诊断的六种测量</h2>
+<p>任选一个已求解的静态磁平衡。令 u = 1 − ψₙ，核心之外取零。设 nₑ = n₀u<sup>α</sup>，Tₑ、Tᵢ 随 u<sup>0.9</sup> 变化，环向速度随 √u 变化。各项共用这些剖面，修改时保留随机种子。它们是指定的合成输入，未强制满足平衡的压强约束。各诊断中的杂质和燃料比例独立指定。</p>
+<p><b>汤姆孙散射与 CXRS</b> 在 Z = 0 的六个位置对插值后的物理量生成光谱。汤姆孙散射采用 1064 nm 激光与 <a href="https://www.cherab.info/models/laser/laser.html">Selden 谱形</a>。CXRS 用 <a href="https://doi.org/10.1063/1.4890118">529.06 nm 的 C VI 孤立线</a>，假设碳离子与背景离子同温、流动纯环向。计入仪器展宽和扣背景后的噪声。对应的谱宽、线移和绝对响应分别用于估计温度、流速与电子密度。</p>
+<p><b>送入联合反演</b> 将六条汤姆孙光谱拟合得到的局域密度，与同一算例的十路磁诊断和六条干涉弦合并。拟合统计误差与 3% 独立模型误差按方差相加。磁诊断和干涉弦按所选噪声生成，推断标准差最低采用 0.75 倍标称值。初始设定真实增益为 1、零偏为 0，默认每组留出末通道。分两步估计不传播所有谱参数的协方差，温度及其余五种合成诊断未纳入原有密度似然。</p>
+<p><b>ECE</b> 使用中平面 B = F/R，对低场侧二次谐波 X 模做截止与通带检查。只有可见通道用于电子温度反演，密度和参数化光学厚度作为已知量。调整 F 会重置接收通带，保留原始平衡。见 <a href="https://ocw.mit.edu/courses/22-67j-principles-of-plasma-diagnostics-fall-2023/resources/ocw_2267_lecture12_electron_cyclotron_emission_mp4/">MIT 电子回旋辐射课程</a>。</p>
+<p><b>辐射热计与软 X 射线</b> 使用宽带或选定能段的光学薄热轫致辐射。对已知核心边界，用四组平行视线积分，采用非负平滑约束计算二维发射率。没有杂质线或复合辐射。见<a href="https://doi.org/10.1140/epjp/s13360-021-01483-z">辐射模型式 27</a>。</p>
+<p><b>中子诊断</b> 使用氘氘热反应的中子分支。根据<a href="https://cfspopcon.readthedocs.io/en/stable/_modules/cfspopcon/formulas/fusion_power/fusion_data.html#DDFusionBoschHale">Bosch–Hale 反应率</a>做体积积分，拟合<a href="https://doi.org/10.1007/s10894-018-0195-9">热中子谱</a>得到源率和表观离子温度。不包含快离子或散射输运。</p>
+<h2>如何读联合反演实验</h2>
+<p>先在联合反演中切换“联合估计增益与零偏”，比较密度后验及留出弦 INT-6。再关闭干涉仪和局域密度，检查密度与形状后验是否回到均匀先验。通道表的复选框可以逐支移除诊断。</p>
+<h2>从平衡到观测</h2>
+<div class="diagram"><b>电流 Iₚ</b> → FreeGSNKE 平衡 → 磁探针、磁通环<br><b>平衡、n₀、α</b> → 密度场 → 干涉弦积分、局域密度 → 标定与噪声</div>
+<p>FreeGSNKE 3.1.1 静态轴对称平衡使用 65 × 129 网格、固定线圈电流和 8 kPa 轴压。五个电流节点为 570、585、600、615、630 kA，另有独立的 607.5 kA 真值。六次求解残差均低于 10⁻⁷。页面按电流线性插值诊断响应，607.5 kA 合成观测单独读取真值。除该点外，合成和反演共享插值模型。截面显示最近的已求解平衡。</p>
+<p>核心区 nₑ = n₀ (1 − ψₙ)<sup>α</sup>，区外取零。干涉仪沿竖直弦积分，局域密度在 Z = 0 处采样，代表已处理的密度测量。联合反演的默认局域读数用简化模型生成。可从“合成诊断”送入汤姆孙光谱拟合的密度值。四类诊断的噪声为独立高斯分布，滑块按同一倍数缩放。</p>
+<h2>怎样估计参数</h2>
+<p>电流、中心密度和指数 α 分别采用 [570, 630] kA、[2, 6] × 10¹⁹ m⁻³、[0.65, 1.85] 的均匀先验。对 121 × 161 × 49 网格进行梯形积分。局域通道共享增益 g ~ N(1, 0.12²)，INT-2 的加性偏移 b ~ N(0, 0.4²)，单位为 10¹⁹ m⁻²。程序解析积分掉 g 和 b，再计算条件矩。关闭标定时固定 g = 1、b = 0，合成观测保持一致。</p>
+<p>剖面阴影表示逐点 95% 等尾区间。通道预测方差包含参数不确定性、标定不确定性和独立测量噪声。|z| ≥ 2 用于提示异常。拟合通道与留出通道分别统计。后验靠近先验边界时，结果可能受范围限制。</p>
+<h2>导入自己的观测</h2>
+<p>先导出观测 CSV，再替换 value 与 sigma 两列。文件须包含相同几何的全部 22 个通道，按名称匹配，使用原始单位。used 为 1 时参与拟合，0 时留出。仅支持该模板的简单逗号分隔格式。导入后自动隐藏真值，点击“恢复示例”可退出。导出结果 JSON 包含输入、通道选择、预测和后验摘要。</p>
+<h2>电流层析</h2>
+<p>由独立平衡的总磁通通过有限差分计算 jφ = −Δ*ψ/(μ₀R)，核心内归一至 607.5 kA。合成观测每个网格单元使用四条环形电流丝，反演用一条中心丝。剔除仅测环向场的探针，保留 5 支探针与 4 个磁通环。线性模型 y = H j + ε 采用高斯条件分布求解。标准差 0.55 MA/m² 的平方指数先验沿 R 和 Z 的相关长度为 0.24 和 0.38 m，边缘 0.25 m 范围内线性减弱。相对误差为核心内重建误差的二范数除以真值二范数。</p>
+<h2>数据来源</h2>
+<p>Greatsage 是核衷科技（NucZ-Tec）旗下的聚变诊断实验台。当前版本为依据公开方法独立实现的离线研究原型。计算使用 <a href="https://github.com/FusionComputingLab/freegsnke/tree/v3.1.1">FreeGSNKE 示例</a>。方法参考 Svensson 等的<a href="https://scipub.euro-fusion.org/archives/jet-archive/connecting-physics-models-and-diagnostic-data-using-bayesian-graphical-models">贝叶斯图模型</a>与<a href="https://doi.org/10.1088/0741-3335/50/8/085002">电流层析</a>研究。T1 标签页读取 2026 年 12 月 1 日归档，装置几何与当前 MAST-U-like 算例不同。</p>
+</section></div>
+</main>
+@@workspace.html.in@@
+<script>
+const bundle=@@data@@;
+@@engine.js@@
+@@tomography_engine.js@@
+@@t1.js@@
+</script>
+<script id="diagnostic-engine">
+@@spectra.js@@
+@@ece.js@@
+@@radiative.js@@
+@@neutron.js@@
+@@diagnostics.js@@
+</script>
+<script>
+@@experiments.js@@
+@@lab.js@@
+@@diagnostic_view.js@@
+@@scan.js@@
+@@report.js@@
+@@workspace.js@@
+diagnosticView.select(location.hash.slice(1));
+</script></body></html>

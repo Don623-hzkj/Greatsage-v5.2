@@ -1,0 +1,63 @@
+<div id="diagnostic" class="page">
+  <div class="heading experimentBar">
+    <div><div class="row"><h1 id="activeExperiment">未命名实验</h1><span id="expStatus">合成数据</span></div><p class="muted" id="dxCase"></p></div>
+    <div class="row dxActions">
+      <button id="expBrowse" data-icon="library">实验库</button>
+      <button id="expPin" data-icon="pin" title="固定当前参数，再调整滑块对比曲线">固定对照</button>
+      <button id="expReport" data-icon="report">导出报告</button>
+      <button id="expSave" class="primary" data-icon="save">保存实验</button>
+    </div>
+  </div>
+  <div id="expBaseline" hidden><div><b id="baseName"></b><span id="baseDiff"></span></div><div class="row"><button id="baseRestore">还原对照</button><button id="baseClose" aria-label="结束对照" data-icon="close"></button></div></div>
+  <div id="dxTabs" role="group" aria-label="选择诊断"></div>
+  <p id="dxAlert" role="alert" hidden></p>
+  <div class="dxBench">
+    <aside class="panel dxControls">
+      <div class="row split ctrlTitle"><h2 data-icon="sliders">工况参数</h2><button id="dxReset" class="dxLink" data-icon="reset">恢复示例</button></div>
+      <label class="row split dxSelect">平衡电流 <select id="dxIp" aria-label="平衡电流"></select></label>
+      <div id="dxCommon"></div>
+      <hr>
+      <h2>测量设置</h2>
+      <div id="dxConfig"></div>
+      <div id="dxNoise"></div>
+      <div class="row split dxSeed"><label for="dxSeed">随机种子</label><input type="number" min="0" step="1" max="4294967295" value="42" id="dxSeed"></div>
+      <button id="dxSample" data-icon="random">重新采样噪声</button>
+    </aside>
+    <div class="dxStage">
+      <section class="panel">
+        <div class="row split"><h2 id="dxName"></h2><span class="small muted" id="dxMode"></span></div>
+        <div id="dxMetrics" aria-live="polite"></div>
+        <p id="dxWarning" hidden></p>
+        <div class="dxPlotGrid">
+          <div class="dxLeft">
+            <div class="row split chartTools">
+              <div id="dxLegend" class="legend"></div>
+              <div class="row plotTools">
+                <button id="dxBand" aria-pressed="true" title="按无噪声信号显示标称噪声范围">±1σ</button>
+                <button id="dxZoom" data-icon="zoom" aria-label="放大峰值区间" title="放大峰值区间"></button>
+                <button id="dxChartReset" data-icon="fit" aria-label="还原图表范围" title="还原图表范围"></button>
+              </div>
+            </div>
+            <div class="dxChart" id="dxPlot" tabindex="0" aria-label="左右方向键读数，拖选横轴区间放大，双击还原"></div>
+            <div class="dxRead" id="dxRead"></div>
+          </div>
+          <div id="dxMaps"></div>
+        </div>
+        <p class="dxNote" id="dxNote"></p>
+      </section>
+      <section class="panel" id="dxCompare">
+        <div class="row split"><h2 id="dxCompareTitle"></h2><button class="primary" id="dxTransfer">将六点密度送入联合反演 →</button></div>
+        <p class="small muted" id="dxCompareTip"></p>
+        <div id="dxExtra"></div>
+      </section>
+      <div class="panel outputBar row split">
+        <h2 data-icon="table">测量数据</h2><div class="row"><button id="dxCSV" data-icon="download">当前 CSV</button><button id="dxAll" data-icon="download">六项 JSON</button></div>
+      </div>
+      <details class="panel" id="dxData">
+        <summary>各通道读数与拟合结果</summary>
+        <div class="scroll"><table><thead id="dxHead"></thead><tbody id="dxRows"></tbody></table></div>
+      </details>
+      <p class="muted small">六项共用指定的密度、温度和旋转剖面。更改参数会重新生成合成读数，保留所选磁平衡。<button class="dxLink" id="dxMethods">查看模型与适用范围</button></p>
+    </div>
+  </div>
+</div>

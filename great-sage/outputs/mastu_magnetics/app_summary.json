@@ -1,0 +1,27 @@
+{
+ "scenario": "mastu_magnetics",
+ "title": "示例 2 · MAST-U 磁诊断 + 干涉仪",
+ "subtitle": "FreeGSNKE 平衡响应库 · 自适应 Metropolis · 合成数据",
+ "status": "ready",
+ "metrics": [
+  [
+   "I_p",
+   "607.7 kA",
+   "± 2.0 · 真值 607.5"
+  ],
+  [
+   "n_e(0)",
+   "4.22",
+   "10^19 m^-3 · 真值 4.2"
+  ],
+  [
+   "phantom 覆盖率",
+   "97.5 %",
+   "— 例噪声实现"
+  ]
+ ],
+ "figure": "outputs/mastu_magnetics/inference.png",
+ "out_dir": "outputs/mastu_magnetics",
+ "elapsed_s": null,
+ "finished_at": "19:25:04"
+}

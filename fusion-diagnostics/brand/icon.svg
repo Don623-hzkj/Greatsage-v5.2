@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2048" height="2048" viewBox="0 0 1024 1024" role="img" aria-label="Greatsage · 核衷科技 NucZ-Tec">
+  <rect x="16" y="16" width="992" height="992" rx="220" fill="#14273e"/>
+  <g transform="translate(88 220) scale(1.06)">
+<title id="title">核衷科技浅色渐变矢量标识</title>
+  <desc id="desc">两条相交的轨道、三颗粒子与中部探测结构，连续冰蓝、薄荷、淡紫与浅杏渐变。透明背景，无内嵌位图。</desc>
+  <defs>
+    <linearGradient id="pastel" gradientUnits="userSpaceOnUse" x1="60" y1="80" x2="760" y2="440">
+      <stop offset="0" stop-color="#c4dcff"/>
+      <stop offset=".35" stop-color="#b9e7e0"/>
+      <stop offset=".7" stop-color="#d5cbf3"/>
+      <stop offset="1" stop-color="#f1d6c4"/>
+    </linearGradient>
+    <mask id="cutouts" x="0" y="0" width="800" height="550" maskUnits="userSpaceOnUse">
+      <rect width="800" height="550" fill="white"/>
+      <g fill="black"><circle cx="141" cy="305" r="34"/><circle cx="382" cy="305" r="38"/><circle cx="628" cy="305" r="19"/></g>
+    </mask>
+  </defs>
+  <ellipse cx="410" cy="285" rx="365" ry="168" transform="rotate(-27 410 285)" fill="none" stroke="url(#pastel)" stroke-width="5"/>
+  <path d="M112 190H369V420H112Z M395 190L628 240V370L395 420Z M628 240H758V370H628Z" fill="url(#pastel)" mask="url(#cutouts)"/>
+  <ellipse cx="415" cy="280" rx="355" ry="195" transform="rotate(21 415 280)" fill="none" stroke="url(#pastel)" stroke-width="9"/>
+  <g fill="url(#pastel)"><circle cx="92" cy="163" r="30"/><circle cx="735" cy="106" r="40"/><circle cx="85" cy="468" r="36"/></g>
+  </g>
+</svg>

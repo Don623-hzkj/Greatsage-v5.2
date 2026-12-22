@@ -1,0 +1,33 @@
+{
+  "format": "Greatsage.experiment",
+  "version": 4,
+  "synthetic": true,
+  "revision": "678ff6b49246b8d36003750237d2fa6757b7f6bf",
+  "fingerprint": "6181c2fea5d58f4f00090e14186e68e58d87c1d1438d5ddb60b45011a3c02205",
+  "key": "d14d0b43e40095713332b7bd2ef85ced",
+  "createdAt": "2026-12-13T18:01:30.813Z",
+  "id": "ts",
+  "name": "MAST-U-like · 电子温度扫描",
+  "notes": "对照 607.5 kA 静态平衡，固定随机种子 42。",
+  "params": {
+    "ip": 607.5,
+    "n0": 4.2,
+    "power": 1.25,
+    "te0": 1.8,
+    "ti0": 1.5,
+    "v0": 65,
+    "zeff": 1.5,
+    "point": 3,
+    "tsAngle": 90,
+    "viewAngle": 25,
+    "fvac": 0.5,
+    "tau": 3,
+    "reg": 1,
+    "lowKeV": 1,
+    "dFraction": 0.85,
+    "exposure": 100,
+    "noise": 1,
+    "seed": 42
+  },
+  "checksum": "0f54dfcdf9233de4f4bda69c457470128867232db40f5eac22d1a14578b23eff"
+}

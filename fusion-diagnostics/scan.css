@@ -1,0 +1,40 @@
+#scan .scLayout{display:grid;grid-template-columns:clamp(254px,22%,304px) minmax(0,1fr);gap:14px;align-items:start}
+#scan .panel{border:1px solid #d4dfe8;border-radius:6px;padding:17px;min-width:0}
+#scan .scWorkspace{min-width:0;display:grid;gap:14px}
+#scan fieldset{padding:0;min-width:0;border:0;margin:0}
+#scan .scPair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#scan label{display:grid;gap:4px;font-size:13px;color:#3a5367;margin-top:12px;min-width:0}
+#scan input,#scan select{border:1px solid #bdccd7;background:white;border-radius:5px;font-size:14px;padding:7px 9px;color:#142f46;min-width:0;max-width:100%}
+#scan label input,#scan label select,#scRun,#scStop{width:100%}
+#scan .scText{color:#00776f;border:none;padding:0;background:none;font-size:13px}
+#scan .scText:hover{text-decoration:underline}
+#scan :disabled{opacity:.55;cursor:default}
+#scFields p,#scExplanation{margin:8px 0 0;font-size:12.5px}
+#scRun,#scStop{margin-top:15px}
+#scStop,#scError{color:#98461a}
+#scError{font-size:13px;margin-top:8px}
+#scDetails{border-top:1px solid #dee6ed;margin-top:15px;padding-top:12px;font-size:13px}
+#scDetails summary{cursor:pointer;color:#314b60}
+#scFixed div{display:flex;justify-content:space-between;margin-top:6px;font-size:12px}
+#scFixed b{font-weight:600}
+#scan .scStatus{display:flex;gap:10px;align-items:center;margin:9px 0;color:#546d81;font-size:13px;flex-wrap:wrap}
+#scProgress{height:6px;accent-color:#00776f;border:none;width:88px;border-radius:3px;overflow:hidden}
+#scProgress::-webkit-progress-value{background:#00776f}
+#scProgress::-webkit-progress-bar{background:#e2e9ef}
+#scPlot{min-width:0;display:grid;align-items:center;min-height:274px}
+#scPlot>p{font-size:14px;color:#607687;text-align:center;background:#f5f8fb;padding:98px 10px}
+#scPlot svg{display:block;width:100%;color:#51697c;font-size:12px;touch-action:pan-y}
+#scPlot svg text{fill:currentColor}
+#scPlot [data-index]{cursor:pointer}
+#scSelection{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;padding:9px 12px;border-radius:5px;background:#f0f5fa;font-size:13px}
+#scSelection strong{font-weight:650;color:#224c9b}
+#scApply{font-size:13px;color:#00776f;padding:6px 10px}
+#scan .scroll{max-height:260px;margin-top:12px}
+#scan table{width:100%;font-size:13px}
+#scan th{position:sticky;top:0;background:#f1f5f8}
+#scan th,#scan td{padding:7px 10px;text-align:right;white-space:nowrap}
+#scan td:last-child,#scan th:last-child{white-space:normal;text-align:left;min-width:135px;max-width:330px}
+#scan tr[aria-selected=true]{background:#e9f3ff}
+#scan .scWarn{color:#98461a;font-size:12px}
+@media(max-width:840px){#scan .scLayout{grid-template-columns:1fr}#scFields{display:grid;grid-template-columns:1fr 1fr;column-gap:12px}#scFields>.row,#scFields p{grid-column:1/-1}#scan .panel{padding:14px}#scan .scPair{gap:7px}#scan label{font-size:12px}#scan input,#scan select{font-size:13px;padding:6px}}
+@media(max-width:600px){#scFields .scPair{grid-column:1/-1}#scan .scLayout,#scan .scWorkspace{gap:10px}#scan h2{font-size:16px}#scan .panel{padding:12px}#scSelection{padding:8px}#scOutput{max-width:100%}}

@@ -1,0 +1,27 @@
+{
+ "scenario": "profile_joint",
+ "title": "示例 1 · 托卡马克联合剖面推断",
+ "subtitle": "DI + TS + He-BES + 虚拟观测 · 合成 phantom · GP 剖面 + 精确 C_TS",
+ "status": "ready",
+ "metrics": [
+  [
+   "C_TS",
+   "0.893",
+   "± 0.015（真值 0.91）"
+  ],
+  [
+   "phantom 95% 覆盖率",
+   "93.6 %",
+   "20 例噪声实现 · 11 检验项"
+  ],
+  [
+   "数据组合",
+   "6",
+   "DI / TS / He-BES 的不同组合"
+  ]
+ ],
+ "figure": "outputs/profile_joint/profiles.png",
+ "out_dir": "outputs/profile_joint",
+ "elapsed_s": null,
+ "finished_at": "19:25:43"
+}

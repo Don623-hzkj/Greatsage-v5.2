@@ -1,0 +1,290 @@
+{
+  "meta": {
+    "generated_utc": "2026-11-29T10:47:38Z",
+    "framework": "Great Sage 0.2.0",
+    "mode": "full",
+    "wall_time_s": 120.21598315238953,
+    "seed": 2026,
+    "graph": "<Graph 'tokamak_joint_profiles': 37 nodes, 13 free parameters, dim(u)=71>",
+    "device": "tokamak-like (R0=1.0 m, a=0.5 m, κ=1.6; synthetic)",
+    "phantom": {
+      "n_cases": 20,
+      "truth": "typical profiles (fixed)",
+      "noise": "redrawn per case via model.regenerate_observations"
+    }
+  },
+  "config": {
+    "n_train": 30000,
+    "n_val": 3000,
+    "hidden": [
+      128,
+      128
+    ],
+    "epochs": 140,
+    "n_models": 4,
+    "batch_size": 256,
+    "lr": 0.001,
+    "patience": 15,
+    "phantom_cases": 20,
+    "gibbs_n_samples": 200,
+    "gibbs_burn_in": 200,
+    "gibbs_thin": 1,
+    "timing_repeats": 20,
+    "mode": "full"
+  },
+  "surrogate": {
+    "kind": "mlp_ensemble_heteroscedastic",
+    "graph": "tokamak_joint_profiles",
+    "n_models": 4,
+    "data_nodes": [
+      "di",
+      "ts_ne",
+      "ts_te",
+      "hebes",
+      "virt_ne_wall",
+      "virt_te_wall",
+      "virt_ne_grad",
+      "virt_te_grad"
+    ],
+    "target_nodes": [
+      "ne",
+      "Te",
+      "C_TS"
+    ],
+    "in_dim": 49,
+    "out_dim": 61,
+    "target_slices": {
+      "ne": [
+        0,
+        30
+      ],
+      "Te": [
+        30,
+        60
+      ],
+      "C_TS": [
+        60,
+        61
+      ]
+    },
+    "nets": [
+      {
+        "in_dim": 49,
+        "out_dim": 61,
+        "hidden": [
+          128,
+          128
+        ],
+        "activation": "tanh",
+        "loss": "mse_var",
+        "n_params": 38650,
+        "best_loss": -1.843227610740756,
+        "epochs_trained": 75
+      },
+      {
+        "in_dim": 49,
+        "out_dim": 61,
+        "hidden": [
+          128,
+          128
+        ],
+        "activation": "tanh",
+        "loss": "mse_var",
+        "n_params": 38650,
+        "best_loss": -1.8593827418580748,
+        "epochs_trained": 71
+      },
+      {
+        "in_dim": 49,
+        "out_dim": 61,
+        "hidden": [
+          128,
+          128
+        ],
+        "activation": "tanh",
+        "loss": "mse_var",
+        "n_params": 38650,
+        "best_loss": -1.8825628735369768,
+        "epochs_trained": 133
+      },
+      {
+        "in_dim": 49,
+        "out_dim": 61,
+        "hidden": [
+          128,
+          128
+        ],
+        "activation": "tanh",
+        "loss": "mse_var",
+        "n_params": 38650,
+        "best_loss": -1.8533282779397353,
+        "epochs_trained": 88
+      }
+    ],
+    "training": {
+      "n_train": 30000,
+      "n_val": 3000,
+      "n_data": 49,
+      "n_target": 61,
+      "hidden": [
+        128,
+        128
+      ],
+      "activation": "tanh",
+      "loss": "mse_var",
+      "n_models": 4,
+      "batch_size": 256,
+      "lr": 0.001,
+      "epochs_max": 140,
+      "patience": 15,
+      "weight_decay": 0.0,
+      "sampling_seconds": 16.95264196395874,
+      "training_seconds": 68.85360097885132,
+      "wall_time_s": 85.80624294281006,
+      "val_loss_per_model": [
+        -1.843227610740756,
+        -1.8593827418580748,
+        -1.8825628735369768,
+        -1.8533282779397353
+      ],
+      "epochs_per_model": [
+        75,
+        71,
+        133,
+        88
+      ],
+      "seconds_per_model": [
+        14.185762882232666,
+        14.238452911376953,
+        24.16951870918274,
+        16.257399082183838
+      ],
+      "data_nodes": [
+        "di",
+        "ts_ne",
+        "ts_te",
+        "hebes",
+        "virt_ne_wall",
+        "virt_te_wall",
+        "virt_ne_grad",
+        "virt_te_grad"
+      ],
+      "target_nodes": [
+        "ne",
+        "Te",
+        "C_TS"
+      ]
+    }
+  },
+  "evaluation": {
+    "n_cases": 20,
+    "level": 0.95,
+    "target_nodes": [
+      "ne",
+      "Te",
+      "C_TS"
+    ],
+    "in_dim": 49,
+    "out_dim": 61,
+    "timing": {
+      "nn_ms_per_case": 0.07548270979896188,
+      "nn_ms_per_case_median": 0.07338434807024896,
+      "nn_ms_per_output_dim": 0.001237421472114129,
+      "nn_throughput_cases_per_s": 13248.067042947538,
+      "gibbs_s_per_case": 1.6918731093406678,
+      "gibbs_cases": 20,
+      "speedup": 22414.048380705277,
+      "timing_repeats": 20
+    },
+    "per_node": {
+      "ne": {
+        "dim": 30,
+        "n_points": 600,
+        "rmse_vs_gibbs": 0.08180187738880797,
+        "bias_vs_truth": 0.012745170372420444,
+        "rmse_vs_truth": 0.10724936914764531,
+        "rmse_gibbs_vs_truth": 0.0586570554938802,
+        "coverage_nn": 0.99,
+        "coverage_gibbs": 0.9383333333333334,
+        "coverage_nn_of_gibbs_mean": 1.0,
+        "ci_width_nn": 0.5141756886185986,
+        "ci_width_gibbs": 0.25543843500347646,
+        "sd_ratio_nn_over_gibbs": 2.0096562247866783,
+        "z_mean": -0.13074931921974284,
+        "z_std": 0.8124047366237972
+      },
+      "Te": {
+        "dim": 30,
+        "n_points": 600,
+        "rmse_vs_gibbs": 0.04836965792258269,
+        "bias_vs_truth": -0.0019213137991341514,
+        "rmse_vs_truth": 0.11710978416723354,
+        "rmse_gibbs_vs_truth": 0.11847537246830428,
+        "coverage_nn": 0.935,
+        "coverage_gibbs": 0.8516666666666667,
+        "coverage_nn_of_gibbs_mean": 0.9883333333333333,
+        "ci_width_nn": 0.4078679320867375,
+        "ci_width_gibbs": 0.3710451639899251,
+        "sd_ratio_nn_over_gibbs": 1.0820836619570469,
+        "z_mean": -0.0402317606902073,
+        "z_std": 1.1320579415178171
+      },
+      "C_TS": {
+        "dim": 1,
+        "n_points": 20,
+        "rmse_vs_gibbs": 0.013867639948577053,
+        "bias_vs_truth": 0.005170448156277307,
+        "rmse_vs_truth": 0.022739157202582867,
+        "rmse_gibbs_vs_truth": 0.02755326219340456,
+        "coverage_nn": 0.9,
+        "coverage_gibbs": 0.55,
+        "coverage_nn_of_gibbs_mean": 1.0,
+        "ci_width_nn": 0.07889638858771945,
+        "ci_width_gibbs": 0.050251277781947656,
+        "sd_ratio_nn_over_gibbs": 1.4822730180194559,
+        "z_mean": -0.2678365079118764,
+        "z_std": 1.1036845510494704
+      }
+    },
+    "overall": {
+      "n_cases": 20,
+      "level": 0.95,
+      "rmse_vs_gibbs": 0.06666867428599536,
+      "rmse_vs_truth": 0.11140171961899364,
+      "coverage_nn": 0.9614754098360656,
+      "coverage_gibbs": 0.889344262295082,
+      "coverage_nn_of_gibbs_mean": 0.9942622950819672,
+      "z_mean": -0.08847981811820295,
+      "z_std": 0.9886273407761516,
+      "sd_ratio_nn_over_gibbs": 1.4571997928214768
+    }
+  },
+  "joint_calibration": {
+    "n_samples": 2000,
+    "per_node": {
+      "ne": {
+        "dim": 30,
+        "z_mean": 0.027730055537170444,
+        "z_std": 0.919611409104337,
+        "coverage_95": 0.9619
+      },
+      "Te": {
+        "dim": 30,
+        "z_mean": 0.0007696278828291412,
+        "z_std": 0.8984963096471097,
+        "coverage_95": 0.9629
+      },
+      "C_TS": {
+        "dim": 1,
+        "z_mean": 0.11014926171409183,
+        "z_std": 0.9385234558601421,
+        "coverage_95": 0.961
+      },
+      "overall": {
+        "z_mean": 0.015821963349411133,
+        "z_std": 0.9097846804027101,
+        "coverage_95": 0.9623770491803278
+      }
+    }
+  }
+}

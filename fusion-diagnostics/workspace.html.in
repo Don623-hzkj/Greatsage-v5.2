@@ -1,0 +1,21 @@
+<dialog id="expDialog" aria-labelledby="expHeading">
+  <div class="row split expTop"><h2 id="expHeading">实验库</h2><button type="button" class="iconButton" aria-label="关闭" id="expClose" data-icon="close"></button></div>
+  <div class="expBody">
+    <div id="expMessage" hidden role="alert"></div>
+    <form id="expSaveForm" hidden>
+      <label>实验名称<input id="expName" required maxlength="80" autocomplete="off"></label>
+      <label>备注<textarea id="expNotes" maxlength="2000" rows="3" placeholder="记录参数选择、测量目的或异常现象"></textarea></label>
+      <p class="small muted">保存六项合成诊断的输入、当前仪器和随机种子。重新打开时按同一模型计算。联合反演的外部观测、层析修改和扫描任务需单独导出。</p>
+      <label class="expAlso"><input type="checkbox" id="expPortable">同时下载便携实验文件</label>
+      <button class="primary" id="expSubmit">保存新记录</button>
+    </form>
+    <div id="expLibrary" hidden>
+      <div class="row split"><input type="search" id="expSearch" placeholder="搜索名称或备注" aria-label="搜索实验">
+        <button id="expImport" data-icon="upload">导入实验</button><input type="file" id="expFile" hidden accept=".json,application/json"></div>
+      <p class="small muted">支持实验文件和 v3、v4 六项合成结果 JSON。浏览器记录仅在本地可用，请导出重要实验。</p>
+      <div id="expList"></div>
+    </div>
+    <div id="expReview" hidden></div>
+  </div>
+</dialog>
+<div role="status" aria-live="polite" id="expToast" hidden></div>

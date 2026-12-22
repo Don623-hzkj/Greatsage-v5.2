@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="great-sage viz.html.build_viewer">
+<meta name="color-scheme" content="light">
+<title>__TITLE__</title>
+<style>
+/* ===================== greatsage/viewer.css（构建时内联） ===================== */
+/*__VIEWER_CSS__*/
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand-row">
+      <div class="brand-left">
+        <div class="brand-kicker">GREAT SAGE · BAYESIAN DIAGNOSTIC INFERENCE</div>
+        <h1 class="brand-title" id="brand-title">诊断推断结果</h1>
+        <p class="brand-sub" id="brand-sub"></p>
+        <div class="meta-chips" id="meta-chips"></div>
+      </div>
+      <div class="brand-right">
+        <span class="brand-badge" title="所有资源内联，无网络请求">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 13.1h.01M2.6 5.9a8 8 0 0 1 10.8 0M4.6 8.1a5 5 0 0 1 6.8 0M6.5 10.2a2.3 2.3 0 0 1 3 0"/></svg>
+          离线 · 单文件
+        </span>
+        <div class="brand-note" id="brand-note"></div>
+      </div>
+    </div>
+    <nav class="tabs" id="tabs" role="tablist" aria-label="结果面板切换"></nav>
+  </div>
+</header>
+
+<main id="main">
+  <div id="panel" class="panel" role="tabpanel" aria-live="polite"></div>
+</main>
+
+<footer class="foot">
+  <span>great-sage · 离线交互式诊断推断 Viewer</span>
+  <span>纯前端渲染（原生 JS + SVG/Canvas）<span class="foot-sep"> · </span>无 CDN / 外部字体 / 外部图片<span class="foot-sep"> · </span>可离线双击打开</span>
+</footer>
+
+<div id="viewer-status" data-ready="0" hidden></div>
+
+<script id="greatsage-payload" type="application/json">__PAYLOAD__</script>
+<script>
+/* ===================== greatsage/viewer.js（构建时内联） ===================== */
+/*__VIEWER_JS__*/
+</script>
+</body>
+</html>

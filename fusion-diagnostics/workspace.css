@@ -1,0 +1,157 @@
+/* Greatsage 4 · instrument console */
+:root{--ink:#152d44;--teal:#00766f;--grey:#54697c;--faint:#dfe7ed;--stroke:#d4dfe8}
+body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;background:#eef2f6;font-variant-numeric:tabular-nums}
+.wrap{width:min(calc(100% - 44px),1680px)}
+header{background:#10263c;box-shadow:inset 0 -1px #1c384c}
+.top{min-height:60px;gap:35px}
+.brand{font-size:21px;gap:9px}
+.brand img{width:53px;height:auto}
+.brand span{font-size:10.5px;letter-spacing:.6px}
+h1{font-size:23px}h2{font-size:16px;font-weight:640}h3{font-weight:620}
+.gsIcon{vertical-align:-3px;display:inline-block;width:16px;height:16px;flex:none;margin-right:7px}
+.gsIcon:only-child{margin-right:0}
+button,select,input[type=number],input[type=search],input[type=text],textarea{border:1px solid #ccd8e1;border-radius:5px;padding:7px 12px;font-size:13px;font-weight:500;line-height:1.5}
+button{transition:background-color .1s,border-color .1s;white-space:nowrap}
+button:hover:not(:disabled){background-color:#eef7f7;color:#00655f;border-color:#61a59f}
+button:disabled{cursor:not-allowed;opacity:.55}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,#dxPlot:focus-visible,textarea:focus-visible{outline:2px solid #228ea0;outline-offset:2px}
+button.primary{background:#00766f;color:#fff}
+button.primary:hover:not(:disabled),#tModes button.on:hover{color:#fff;background:#035f5b}
+nav{gap:10px}
+nav button{font-size:14px;border:none;border-bottom:3px solid transparent;padding:20px 12px 16px;border-radius:0;font-weight:500}
+nav button .gsIcon{width:17px;height:17px}
+nav button.on,nav button:hover:not(:disabled){background-color:#19354b;color:white;border-color:#4ed2bd}
+.local{font-size:12px}
+.local:before{background:#4fdabc;box-shadow:0 0 0 3px #264852}
+.panel{border:1px solid var(--stroke);border-radius:8px;box-shadow:0 2px 3px #1b354404;padding:18px}
+.row{gap:9px}
+.heading{margin:18px 0 14px}
+.heading p{font-size:13px;margin-top:3px}
+.experimentBar{gap:8px}
+.experimentBar h1{max-width:min(40vw,600px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.35;font-size:21px}
+#expStatus{font-size:11px;font-weight:550;border:1px solid #c4dedf;background:#e1f4f0;border-radius:4px;color:#05635e;padding:1px 6px}
+#expStatus.dirty{color:#90521f;background:#fff3de;border-color:#e7c89b}
+#dxCase{font-size:12px;white-space:pre-wrap;letter-spacing:.15px}
+#dxTabs{gap:0;padding:0;margin-bottom:13px;background:white;box-shadow:0 1px 3px #18334205;border:1px solid var(--stroke);border-radius:7px;overflow:hidden}
+#dxTabs button{min-width:0;gap:10px;border:0;border-right:1px solid var(--faint);border-radius:0;padding:10px 6px;justify-content:center;position:relative}
+#dxTabs button:last-child{border-right:none}
+#dxTabs button:focus-visible{outline-offset:-3px}
+#dxTabs button[aria-pressed=true]{background:#e5f5f3;color:#006f69;border-color:#c8e2df;box-shadow:inset 0 -3px #008b81}
+#dxTabs button[aria-pressed=true] svg,#dxTabs button[aria-pressed=true] small{color:#00766f}
+#dxTabs svg{color:#58728a;width:30px}
+#dxTabs b{font-size:14px;font-weight:600}
+#dxTabs small{font-size:11px;letter-spacing:.4px}
+.dxBench{grid-template-columns:clamp(256px,20.5%,312px) minmax(0,1fr);gap:14px}
+.dxStage{gap:12px}
+.dxControls,.dxStage .panel{padding:16px 19px}
+.dxControls h2{font-size:15px}
+.dxControls .slider{margin:13px 0 0}
+.dxControls .slider .row{flex-wrap:nowrap}
+.dxControls .sliderName,.dxSelect,.dxSeed{font-size:13px}
+.dxControls .slider input[type=number]{background:#f8fafc;width:62px;text-align:right;margin:0 4px 0 0;padding:2px 6px;border:1px solid var(--stroke);border-radius:4px;line-height:1.35;height:25px;color:#0c4855;display:inline-block;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.dxControls input[type=number]::-webkit-inner-spin-button{appearance:none}
+.dxControls .ctrlValue{display:inline-flex;align-items:center;flex:none;font-size:11px;color:var(--grey)}
+.dxControls input[type=range]{appearance:none;background:linear-gradient(90deg,#00877d var(--fill),#dbe4eb var(--fill)) center/100% 4px no-repeat;height:15px;display:block;margin:5px 0 0;cursor:ew-resize;width:100%}
+.dxControls input[type=range]::-webkit-slider-thumb{appearance:none;background:white;width:13px;height:13px;box-shadow:0 1px 3px #0c463b44;border-radius:100%;border:2px solid #00877d}
+.dxSelect select,.dxSeed input{height:28px;font-size:13px;background:#f8fafc}
+.dxControls hr{margin:16px 0}
+.dxControls .dxLink{font-size:12px;text-decoration:none;font-weight:500;color:var(--grey)}
+.dxControls .dxLink .gsIcon{width:14px;margin-right:3px}
+.dxControls h2 .gsIcon,.outputBar h2 .gsIcon{color:#1a7779}
+#dxSample{background:#f7fafc;border-color:var(--stroke);font-size:13px;color:#224058}
+#dxSample:hover{color:var(--teal);background:#edfaf8}
+#dxMode{font-size:12px}
+#dxName{font-size:17px}
+#dxMetrics{margin:11px 0 14px;padding:10px 0}
+#dxMetrics>div:not(:first-child){padding-left:19px}
+#dxMetrics b{font-size:clamp(20px,1.62vw,26px);font-weight:620}
+#dxMetrics .dxValue{color:var(--teal)}
+#dxMetrics small{font-size:12px}
+.dxDelta{font-size:11.5px;color:#71439c}
+.dxPlotGrid{grid-template-columns:minmax(0,1fr) minmax(210px,23%);gap:18px}
+.dxPlotGrid.twoMaps{grid-template-columns:minmax(0,1fr) minmax(315px,36%)}
+#dxMaps{border-radius:6px;background:#102942;color:white;overflow:hidden;padding:10px 7px;gap:0}
+#dxMaps figure{max-width:232px}
+#dxMaps figcaption{letter-spacing:.4px;font-size:13px;font-weight:520}
+#dxLegend{justify-content:start;margin:0;gap:5px 15px}
+#dxLegend i.baseline{border-top:2px dashed #9050bc}
+.chartTools{gap:6px;margin-bottom:4px}
+.plotTools{gap:4px}
+.plotTools button{padding:3px 6px;height:26px;font-size:12px;line-height:1;color:#455f72}
+.plotTools button[aria-pressed=true]{background:#dcf4f1;color:#006c65;border-color:#9ccdc8}
+.plotTools .gsIcon{vertical-align:middle;width:15px}
+#dxPlot{cursor:crosshair;user-select:none}
+.dxRead{border:1px solid var(--faint);background:#f5f8fb;border-radius:4px;gap:5px 20px}
+.dxRead strong{font-family:ui-monospace,Menlo,monospace;color:#132f4a;font-weight:600}
+.dxNote{font-size:12.5px;margin:12px 0 0;padding-top:10px}
+.dxPoints button{border-radius:5px;border-color:var(--faint);background:#f7f9fb}
+.dxPoints button[aria-pressed=true]{background:#e4f5f2;border-color:#208a82}
+.dxPoints button:hover{background:#e4f5f2}
+#dxTransfer{font-size:13px;padding:6px 10px}
+#dxCompareTip{font-size:12.5px}
+.outputBar{border-radius:8px 8px 0 0;padding-block:11px!important}
+#dxData{margin-top:-13px;border-radius:0 0 8px 8px;padding-block:12px}
+#dxData summary{font-size:13px;color:var(--grey);font-weight:500}
+#expBaseline{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#f6f2fd;border:1px solid #dccdeb;border-radius:6px;margin-bottom:12px;padding:8px 14px;color:#634485;font-size:13px}
+#expBaseline>div:first-child{min-width:0;overflow-wrap:anywhere}
+#baseName{margin-right:16px}
+#expBaseline .row{flex-wrap:nowrap}
+#expBaseline button{color:#624288;border-color:#d8cde9;padding:4px 9px;background:#ffffffb0;font-size:12px}
+#expDialog{border-radius:11px;border:1px solid var(--stroke);width:min(95vw,650px);padding:0;max-height:88vh;box-shadow:0 20px 95px #0013264d;color:var(--ink)}
+#expDialog::backdrop{background:#091c32a3}
+.expTop{padding:14px 22px;position:sticky;top:0;background:#f6f9fb;border-bottom:1px solid var(--faint);z-index:2}
+.expTop h2{font-size:18px}
+.iconButton{padding:3px 6px}
+.expBody{padding:20px 22px;overflow-wrap:anywhere}
+#expSaveForm label{display:block;font-weight:580;font-size:14px;margin-bottom:14px}
+#expSaveForm textarea,#expSaveForm #expName,#expSearch{font:inherit;color:var(--ink);border:1px solid #b8cad6;border-radius:5px;padding:8px 10px;font-weight:400;min-width:0}
+#expSaveForm textarea,#expSaveForm #expName{display:block;width:100%;resize:vertical;margin-top:6px}
+#expSaveForm .expAlso{display:flex;align-items:center;font-size:13px;gap:4px;margin:14px 0}
+#expSearch{flex:1}
+#expList article{display:grid;gap:9px;padding:16px 0;border-top:1px solid var(--faint)}
+#expLibrary>p,#expReview p{margin:10px 0 16px}
+#expList button{padding:4px 10px}
+#expList .danger{margin-left:auto}
+button.danger{color:#a53b30}
+.expMemo{white-space:pre-wrap;max-height:100px;overflow:auto}
+.expEmpty{text-align:center;padding:25px 8px;background:#f1f5f8}
+#expMessage,#tError{background:#fff2e4;border:1px solid #f2dfc1;color:#8b4510;padding:12px;margin-bottom:12px;border-radius:5px}
+#tRows input[aria-invalid=true]{border-color:#cb532c;background:#fff3f0}
+#expToast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);border-radius:6px;background:#17324c;color:white;max-width:90vw;padding:11px 22px;z-index:10;box-shadow:0 8px 28px #0013262c}
+@media(max-width:1250px){
+  .wrap{width:calc(100% - 32px)}.dxControls,.dxStage .panel{padding:15px}.top{gap:18px}nav{gap:5px}nav button{padding-inline:9px}
+  .dxPlotGrid{grid-template-columns:minmax(0,1fr) 201px;gap:12px}
+  #dxMetrics>div:not(:first-child){padding-left:11px}
+  #dxLegend{gap:5px 10px}
+}
+@media(max-width:1090px){.local{display:none}.dxPlotGrid.twoMaps{grid-template-columns:minmax(0,1fr) 280px}.top{gap:10px}nav button{padding-inline:7px}.chartTools{margin-bottom:12px}#dxTabs svg{width:22px}}
+@media(max-width:1000px){
+  nav button .gsIcon{display:none}.dxPlotGrid.twoMaps{grid-template-columns:1fr}
+  #dxTabs{grid-template-columns:repeat(3,1fr)}#dxTabs button{padding:8px 2px;border-bottom:1px solid var(--faint)}
+  #dxTabs small{margin-left:6px}#dxTabs b{display:inline-block}
+  #dxTabs button[aria-pressed=true]{box-shadow:inset 0 -2px #008b81}
+  #dxMetrics>div:nth-child(odd){padding-left:0}
+  .dxPlotGrid{grid-template-columns:1fr}
+  .dxPlotGrid #dxMaps figure{max-width:195px}
+  #dxMaps{background:#112a43}
+  .dxActions{gap:5px}.dxActions button{padding:6px 8px}
+}
+@media(max-width:820px){
+  .wrap{width:calc(100% - 24px)}.top{min-height:0;padding-top:10px;gap:4px;justify-content:space-between}.brand{padding:0}.local{display:block;order:2}
+  nav{order:3;width:100%;justify-content:space-between;gap:0}nav button{padding:9px 4px 8px;font-size:14px}
+  .experimentBar{margin-top:13px}.experimentBar h1{max-width:65vw}
+  .dxActions{gap:6px}
+  .dxControls .ctrlTitle{grid-column:span 2}
+  #dxMetrics b{font-size:19px}
+}
+@media(max-width:760px){.dxBench{grid-template-columns:1fr}.dxControls{column-gap:20px}.dxControls .slider .row{flex-wrap:wrap;gap:4px}#dxMetrics{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){.wrap{width:calc(100% - 18px)}.dxControls,.dxStage .panel{padding:13px 11px}.dxControls{column-gap:12px}nav button{font-size:clamp(10px,3vw,13px);padding-inline:0}.dxActions .gsIcon,#dxTabs small{display:none}.dxActions{width:100%;justify-content:space-between;gap:4px}.dxActions button{padding:6px 5px;font-size:12px;flex:1}.outputBar h2{font-size:13px}.outputBar button{font-size:11px;padding:4px}.outputBar .gsIcon{display:none}.dxControls .sliderName{font-size:12px}.dxControls .ctrlValue{font-size:10px}.dxControls .ctrlValue input[type=number]{width:53px;font-size:12px}.dxControls .slider{margin-top:10px}#dxMetrics b{font-size:17px}#dxTabs b{font-size:12px}#expBaseline{flex-wrap:wrap}#dxCase{font-size:11px}.expBody{padding:15px}#expSearch{width:100%}.expTop{padding-inline:14px}}
+nav button .gsIcon:only-child,.dxActions button .gsIcon:only-child,[data-icon=sliders] .gsIcon:only-child,[data-icon=download] .gsIcon:only-child,[data-icon=table] .gsIcon:only-child,#dxSample .gsIcon:only-child,#expImport .gsIcon:only-child{margin-right:6px}
+#dxPlot svg{overflow:hidden}
+#dxPlot:focus-visible{border-radius:5px}
+#expList .expMemo{color:#334c60}
+#expReview ul{list-style-position:inside;line-height:1.9;padding-left:4px;font-size:13px}
+#expBaseline span{white-space:pre-wrap}
+@media(max-width:1120px){.top{gap:10px}nav{gap:4px}nav button{padding-inline:6px}}
+@media(max-width:1090px){#dxTabs button{gap:5px}}
+@media(max-width:880px){.top{justify-content:space-between}.dxActions button .gsIcon{display:none}}
