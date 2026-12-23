@@ -4,7 +4,7 @@ import AppKit
 private let gsGlyphs = [
     "ts":"sun.max", "ece":"waveform", "cxrs":"lines.measurement.horizontal",
     "bolo":"rays", "neutron":"atom", "sxr":"viewfinder",
-    "fleet":"square.grid.2x2","device":"cube.transparent", "scan":"chart.xyaxis.line",
+    "fleet":"square.grid.2x2","invert":"arrow.triangle.2.circlepath.circle","device":"cube.transparent", "scan":"chart.xyaxis.line",
     "joint":"point.3.connected.trianglepath.dotted", "tomo":"circle.hexagongrid",
     "archive":"waveform.path.ecg.rectangle"
 ]
@@ -67,7 +67,7 @@ private struct StudioCommands:Commands {
                 Button(lang.heading(id)){studio.navigate(id)}.keyboardShortcut(KeyEquivalent(Character(String(i+1)))).disabled(!ready)
             }
             Divider()
-            ForEach(["fleet","device","scan","joint","tomo","archive"],id:\.self){id in
+            ForEach(["fleet","invert","device","scan","joint","tomo","archive"],id:\.self){id in
                 Button(lang.heading(id)){studio.navigate(id)}.disabled(!ready)
             }
             Divider()
@@ -115,7 +115,7 @@ private struct Navigator:View{
                 }
             }.buttonStyle(.plain).help(lang.about).padding(.leading,4).padding(.bottom,20)
             VStack(alignment:.leading,spacing:16){
-                section(lang.workspace,["fleet","device","scan"])
+                section(lang.workspace,["fleet","invert","device","scan"])
                 section("MAST-U  ·  "+lang.instruments,swIDs)
                 section(lang.analysis,["joint","tomo","archive"])
             }
@@ -132,7 +132,7 @@ private struct Navigator:View{
                 }.padding(.horizontal,11).frame(height:33).foregroundStyle(.white).contentShape(Rectangle())
             }.menuIndicator(.hidden).menuStyle(.borderlessButton).tint(.white).help(lang.language).padding(.vertical,9)
             Button{studio.sheet = .about}label:{
-                HStack{Text("Greatsage   5.2.0").font(.system(size:11,weight:.medium)).monospacedDigit();Spacer();Image(systemName:"info.circle")}
+                HStack{Text("Greatsage   6.0.0").font(.system(size:11,weight:.medium)).monospacedDigit();Spacer();Image(systemName:"info.circle")}
                     .foregroundStyle(muted).padding(.horizontal,11)
             }.buttonStyle(.plain).help(lang.about)
         }.padding(.horizontal,12).padding(.top,38).padding(.bottom,17).frame(width:208)
@@ -154,6 +154,8 @@ private struct WorkspaceBar:View{
                 return "Open-21    ·    "+t("21 synthetic models · 63 layouts · 51-frame MHD","21 台参数化装置 · 63 套布局 · 51 帧 MHD 仿真","模擬 21 装置 · 63 配置 · 51 時点 MHD","모의 21대 장치 · 63 배치 · 51프레임 MHD")
             }
             return "T1    /    D6    ·    "+t("10 devices · 30 layouts · 51 frames","10 台虚拟装置 · 30 套布局 · 每套 51 帧","10 装置 · 30 配置 · 51 時点","장치 10대 · 배치 30개 · 51프레임")
+        case "invert":
+            return "MINERVA    ·    "+t("Unified Bayesian inversion across 21 synthetic + 10 T1 models","全装置贝叶斯逆向引擎 · 6 诊断联合 · 磁通 GP · 电流层析 · 智能布点","全装置ベイズ逆解析エンジン","전체 장치 베이지안 역해석 엔진")
         case "archive": return t("Archived simulations","已归档仿真数据","保存シミュレーション","저장된 시뮬레이션")
         case "joint": return t("Profile reconstruction","剖面重建","分布の再構成","분포 재구성")
         case "tomo":return t("Magnetic reconstruction","磁诊断重建","磁気診断の再構成","자기 진단 재구성")
@@ -164,7 +166,7 @@ private struct WorkspaceBar:View{
         HStack(spacing:12){
             VStack(alignment:.leading,spacing:4){
                 HStack(spacing:7){
-                    Text(studio.synthetic ? studio.title:(studio.page=="fleet" ? lang.heading("fleet"):(["scan","device"].contains(studio.page) ? lang.workspace:lang.analysis))).font(.system(size:15,weight:.semibold)).lineLimit(1)
+                    Text(studio.synthetic ? studio.title:(["fleet","invert"].contains(studio.page) ? lang.heading(studio.page):(["scan","device"].contains(studio.page) ? lang.workspace:lang.analysis))).font(.system(size:15,weight:.semibold)).lineLimit(1)
                     if studio.synthetic && studio.isDirty{
                         Circle().fill(.orange).frame(width:7,height:7).help(t("Modified","未保存","未保存","변경됨"))
                     }
@@ -204,6 +206,9 @@ private struct StudioWindow:View{
         ZStack {
             if studio.visited.contains("fleet") {
                 FleetView(studio:studio).showing(studio.page=="fleet")
+            }
+            if studio.visited.contains("invert") {
+                InversionView(studio:studio).showing(studio.page=="invert")
             }
             if studio.synthetic {Diagnostics(studio:studio)}
             if studio.page=="device" {DeviceView(lang:studio.lang,lib:studio.lib,ip:studio.params["ip"] ?? 607.5).padding(17).foregroundStyle(gsInk)}

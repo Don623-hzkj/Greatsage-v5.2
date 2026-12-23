@@ -17,4 +17,4 @@ node_modules/
 **/.ipynb_checkpoints/
 **/docs/references/*.pdf
 **/docs/references/*.txt
-!/downloads/Greatsage-5.2-macOS-arm64.zip
+!/downloads/Greatsage-6.0-macOS-arm64.zip

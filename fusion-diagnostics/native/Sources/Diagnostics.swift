@@ -19,6 +19,7 @@ extension AppLanguage {
         case "bolo":return t("Bolometry","辐射热计","ボロメータ","볼로미터")
         case "sxr":return t("Soft X-ray Imaging","软 X 射线成像","軟 X 線イメージング","연질 X선 영상")
         case "fleet":return t("Multi-Device Fleet","多装置仿真","多装置シミュレーション","다중 장치 시뮬레이션")
+        case "invert":return t("Invert Everything","全诊断逆向","統合逆解析","통합 역해석")
         case "device":return t("MAST-U 3D","MAST-U 三维","MAST-U 3D","MAST-U 3D")
         case "scan":return t("Parameter Sweep","参数扫描","パラメータ走査","매개변수 스캔")
         case "joint":return t("Joint Inference","联合反演","統合推定","통합 추론")

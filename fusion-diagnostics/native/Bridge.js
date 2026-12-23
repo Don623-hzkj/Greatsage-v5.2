@@ -6,7 +6,7 @@ globalThis.TextEncoder=class{
   }
 };
 const bundle=JSON.parse(gsBundle);
-const client={name:'Greatsage',version:4,client:'Mac 5.2',brand:'NucZ-Tec',publisher:'核衷科技',fingerprint:bundle.fingerprint};
+const client={name:'Greatsage',version:6,client:'Mac 6.0',brand:'NucZ-Tec',publisher:'核衷科技',fingerprint:bundle.fingerprint};
 let nativeUUID;
 globalThis.crypto={getRandomValues:a=>{
   for(let i=0;i<a.length;i++)a[i]=parseInt(nativeUUID.slice(2*i,2*i+2),16);
@@ -15,6 +15,10 @@ globalThis.crypto={getRandomValues:a=>{
 function nativeCall(op,input,uuid){
  const a=JSON.parse(input),lib=bundle.lib;
  if(op==='fleetStatic')return JSON.stringify(fleetStatic(a));
+ if(op==='invertAll'){const out=inversionEngine.invertAllDiagnostics(a);out.software=client;return JSON.stringify(out);}
+ if(op==='invertMagGP'){const out=inversionEngine.invertMagneticsGP(a);out.software=client;return JSON.stringify(out);}
+ if(op==='invertTomo'){const out=inversionEngine.invertCurrentTomo(a);out.software=client;return JSON.stringify(out);}
+ if(op==='invertOptimal'){const out=inversionEngine.invertOptimalDesign(a);out.software=client;return JSON.stringify(out);}
  if(op==='initial')return JSON.stringify(diagnosticSuite.initial);
  if(op==='joint'||op==='tomo'){
    const out=analysisCall(op,a);

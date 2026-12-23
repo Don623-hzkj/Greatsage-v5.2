@@ -49,6 +49,7 @@ struct GSRecord:Identifiable {
     let preview:Bool
     @Published var lang:AppLanguage { didSet { if !preview {UserDefaults.standard.set(lang.rawValue,forKey:"greatsage.language")} } }
     @Published var fleetCollection:FleetCollection = .open21
+    @Published var invertDevice:String? = nil
     @Published var page="fleet"
     @Published var instrument="ts"
     @Published var visited=Set<String>()

@@ -299,6 +299,12 @@ struct FleetView: View {
 
             Spacer()
 
+            Button {
+                studio.invertDevice = machine.id
+                studio.navigate("invert")
+            } label: {
+                Label(t("Invert", "逆向反演", "逆解析", "역해석"), systemImage: "arrow.triangle.2.circlepath.circle")
+            }
             Button { generating = true } label: {
                 Label(t("Generate ring", "批量布点", "一括配置", "일괄 배치"), systemImage: "circle.dotted")
             }.buttonStyle(.borderedProminent)

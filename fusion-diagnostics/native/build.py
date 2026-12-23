@@ -28,7 +28,7 @@ def models(res):
     if 'await ' in api:
         raise ValueError('Review native synchronous persistence adapter')
     parts=[(ROOT/(name+'.js')).read_text() for name in files]
-    parts += [api.replace('async function ','function '),(NATIVE/'AnalysisBridge.js').read_text(),(NATIVE/'FleetPhysics.js').read_text(),(NATIVE/'Bridge.js').read_text()]
+    parts += [api.replace('async function ','function '),(NATIVE/'AnalysisBridge.js').read_text(),(NATIVE/'FleetPhysics.js').read_text(),(NATIVE/'InversionEngine.js').read_text(),(NATIVE/'Bridge.js').read_text()]
     (res/'models.js').write_text('\n'.join(parts))
 def icon(res,tmp):
     iset=tmp/'Greatsage.iconset'
@@ -52,7 +52,7 @@ def build(target,capture=False):
         icon(res,tmp)
         info=dict(CFBundleExecutable='Greatsage',CFBundleIdentifier='com.nucztec.greatsage.mac',
                   CFBundleName='Greatsage',CFBundleDisplayName='Greatsage',
-                  CFBundleShortVersionString='5.2.0',CFBundleVersion='520',CFBundlePackageType='APPL',
+                  CFBundleShortVersionString='6.0.0',CFBundleVersion='600',CFBundlePackageType='APPL',
                   CFBundleIconFile='Greatsage',NSPrincipalClass='NSApplication',
                   NSHighResolutionCapable=True,LSMinimumSystemVersion='14.0',
                   CFBundleDevelopmentRegion='en',CFBundleLocalizations=['en','zh-Hans','ja','ko'],

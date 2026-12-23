@@ -7,6 +7,8 @@ Checked locally on an Apple silicon Mac. These are regression checks for the inc
 | Open-21 archive | 21 models, 63 layouts, 3,598 traces. Maximum absolute difference between spline predictions and archived values was 5.0 × 10⁻⁸ in the corresponding channel units. |
 | Open-21 static forward models | 252 combinations of 21 models, six diagnostics and two profile modes produced finite arrays. |
 | T1 virtual devices | 2,796 archived traces, 930 generated traces, layout replay, sensor edits, bounds and 60 static combinations passed. |
+| Unified Bayesian inversion (6.0) | `InversionRegression`: 21 Open-21 models 6-diagnostic joint inversion with 2 nuisance calibration parameters (`min infoGain = 58.5 bits`, `max |z| = 2.07`, with smooth-diagnostic warmup fallback against ECE X-mode cutoff ridges); T1P_037 & T1P_081 joint inversion; `invertMagGP` on 6 devices; `invertTomo` `Ip` recovery within 5% on all tested devices; `invertOptimal` diminishing marginal information gain across 8 greedy sites. |
+| Node.js diagnostic suite | All 10 scripts (`ece`, `neutron`, `radiative`, `spectra`, `inference`, `integration`, `experiments`, `replay`, `report`, `scan`) passed. |
 | Bayesian toolkit | 86 tests passed. |
 | D6 joint experiment | Three tests passed, checking operators, conditional inference and holdout accounting. |
 
